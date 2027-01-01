@@ -1,0 +1,89 @@
+Lantern
+  Copyright (c) 2026 AmbroseGaming
+  License: PolyForm Strict License 1.0.0, in Lantern-LICENSE.md
+           https://polyformproject.org/licenses/strict/1.0.0
+
+That license covers only Lantern's own code. Everything below keeps its own license,
+and nothing in Lantern's license limits the rights those licenses give you.
+
+
+SEPARATE PROGRAMS
+
+Lantern includes copies of two separate programs, with their program files unmodified.
+Lantern starts them as their own processes.
+
+Sunshine 2026.914.233613 (Lantern Workstation)
+  License: GNU General Public License version 3
+  Source:  https://github.com/LizardByte/Sunshine/tree/v2026.914.233613
+  Left out of the original package: its service and scripts
+
+Moonlight 6.2.0 (Lantern Controller)
+  License: GNU General Public License version 3
+  Source:  https://github.com/moonlight-stream/moonlight-qt/tree/v6.2.0
+  Left out of the original package: portable.dat
+
+Both use git submodules, so get the full source with: git clone --recursive
+GPL-3.0.txt in this folder is the full license.
+
+
+LIBRARIES
+
+Lantern Controller contains these libraries, under the MIT License below:
+
+SSH.NET 2026.0.1
+  Copyright (c) Renci, Oleg Kapeljushnik, Gert Driesen and contributors
+  Source:  https://github.com/sshnet/SSH.NET/tree/2026.0.1
+
+BouncyCastle.Cryptography 2.7.0
+  Copyright (c) 2000-2026 The Legion of the Bouncy Castle Inc. (https://www.bouncycastle.org)
+  Source:  https://github.com/bcgit/bc-csharp
+
+Microsoft.Extensions.Logging.Abstractions 8.0.3
+Microsoft.Extensions.DependencyInjection.Abstractions 8.0.2
+  Copyright (c) .NET Foundation and Contributors
+  Source:  https://github.com/dotnet/runtime
+
+SSH.NET also contains BCrypt code, under this license:
+
+Copyright (c) 2006 Damien Miller <djm@mindrot.org>
+Copyright (c) 2010 Ryan D. Emerle
+
+Permission to use, copy, modify, and distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+
+.NET RUNTIME
+
+Lantern Controller and Lantern Workstation include the Microsoft .NET 8 runtime with Windows Forms.
+  Copyright (c) .NET Foundation and Contributors
+  Source:  https://github.com/dotnet/runtime and https://github.com/dotnet/winforms
+  License: the MIT License below, except for some Windows files
+
+On Windows, Microsoft licenses these files under the .NET Library License:
+coreclr.dll, Microsoft.DiaSymReader.Native.amd64.dll, PresentationNative_cor3.dll,
+vcruntime140_cor3.dll and wpfgfx_cor3.dll
+  https://dotnet.microsoft.com/dotnet_library_license.htm
+
+D3DCompiler_47_cor3.dll is under the Windows SDK License:
+  https://learn.microsoft.com/legal/windows-sdk/license
+
+Microsoft's list: https://github.com/dotnet/core/blob/main/license-information-windows.md
+DOTNET-NOTICES.txt in this folder has the notices for code that .NET itself includes.
+
+
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

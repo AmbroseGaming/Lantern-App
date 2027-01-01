@@ -1,0 +1,84 @@
+<!-- Full installs for all users. Build with Package-Full.ps1, which picks the role. -->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+<?if $(var.Role) = "Workstation" ?>
+  <?define Exe = "Lantern.Workstation.exe" ?>
+  <?define Upgrade = "0D1C53E2-6B0B-4C53-9F1D-6E9B6A0E7A41" ?>
+<?else ?>
+  <?define Exe = "Lantern.exe" ?>
+  <?define Upgrade = "5B6F7C3E-93B4-4D0A-8E42-1F6D7D0B2C95" ?>
+<?endif ?>
+  <Package Name="Lantern $(var.Role)" Manufacturer="Lantern" Version="$(var.Version)"
+           Scope="perMachine" InstallerVersion="500" Language="1033" UpgradeCode="$(var.Upgrade)">
+    <!-- Removes the old version inside the installation, so a failed one puts it back. -->
+    <MajorUpgrade Schedule="afterInstallInitialize" DowngradeErrorMessage="A newer Lantern $(var.Role) is already installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="medium" />
+    <Icon Id="Lantern.ico" SourceFile="PrismAmber.ico" />
+    <Property Id="ARPPRODUCTICON" Value="Lantern.ico" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+    <!-- Windows 10 and 11 have this value and earlier versions do not. Windows Installer itself cannot tell them apart. -->
+    <Property Id="WINDOWS10" Secure="yes">
+      <RegistrySearch Id="FindWindows10" Root="HKLM" Key="SOFTWARE\Microsoft\Windows NT\CurrentVersion" Name="CurrentMajorVersionNumber" Type="raw" Bitness="always64" />
+    </Property>
+    <Launch Condition="Installed OR WINDOWS10" Message="Lantern needs Windows 10 or Windows 11." />
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="LanternRoot" Name="Lantern">
+        <Directory Id="INSTALLDIR" Name="$(var.Role)" />
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+
+    <ComponentGroup Id="Payload" Directory="INSTALLDIR">
+      <Files Include="$(var.PublishFolder)\**">
+        <Exclude Files="$(var.PublishFolder)\$(var.Exe)" />
+      </Files>
+      <Files Include="licenses\**" Subdirectory="licenses" />
+    </ComponentGroup>
+
+    <Component Id="App" Directory="INSTALLDIR" Guid="*">
+      <File Id="LanternExe" Source="$(var.PublishFolder)\$(var.Exe)" KeyPath="yes" />
+      <Shortcut Id="StartLantern" Directory="ProgramMenuFolder" Name="Lantern $(var.Role)" WorkingDirectory="INSTALLDIR"
+                Icon="Lantern.ico" Advertise="yes" />
+<?if $(var.Role) = "Workstation" ?>
+      <Shortcut Id="SetUpLantern" Directory="ProgramMenuFolder" Name="Set up Lantern remote access" WorkingDirectory="INSTALLDIR"
+                Arguments="--set-up-remote-access" Icon="Lantern.ico" Advertise="yes" />
+      <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Run" Name="Lantern Workstation"
+                     Type="string" Value="&quot;[#LanternExe]&quot; --tray" />
+      <!-- The service does nothing until an administrator pairs a Controller in the setup window. -->
+      <ServiceInstall Id="Agent" Name="LanternAgent" DisplayName="Lantern remote access" Type="ownProcess" Start="auto"
+                      ErrorControl="normal" Arguments="--service" Vital="yes"
+                      Description="Lets your own paired Lantern Controller connect to this PC." />
+      <ServiceControl Id="AgentControl" Name="LanternAgent" Start="install" Stop="both" Remove="uninstall" Wait="yes" />
+<?endif ?>
+    </Component>
+
+    <!-- Removes everything, also what Windows Settings leaves behind. -->
+    <Component Id="Uninstaller" Directory="INSTALLDIR" Guid="*">
+      <File Id="UninstallExe" Name="Uninstall Lantern $(var.Role).exe" Source="$(var.Uninstaller)" KeyPath="yes" />
+      <Shortcut Id="RemoveLantern" Directory="ProgramMenuFolder" Name="Uninstall Lantern $(var.Role)" WorkingDirectory="INSTALLDIR"
+                Icon="Lantern.ico" Advertise="yes" />
+    </Component>
+
+    <Feature Id="Main" Title="Lantern $(var.Role)">
+      <ComponentRef Id="App" />
+      <ComponentRef Id="Uninstaller" />
+      <ComponentGroupRef Id="Payload" />
+    </Feature>
+
+<?if $(var.Role) = "Workstation" ?>
+    <CustomAction Id="CloseStreaming" FileRef="LanternExe" ExeCommand="--remove-streaming-access" Execute="deferred" Impersonate="no" Return="ignore" />
+    <!-- Opens setup after an install by hand. A silent install stays silent. -->
+    <CustomAction Id="OpenSetup" FileRef="LanternExe" ExeCommand="--after-install" Execute="immediate" Impersonate="yes" Return="asyncNoWait" />
+    <InstallExecuteSequence>
+      <Custom Action="OpenSetup" After="InstallFinalize" Condition="NOT REMOVE AND UILevel &gt; 2" />
+      <Custom Action="CloseStreaming" Before="RemoveFiles" Condition="REMOVE=&quot;ALL&quot;" />
+    </InstallExecuteSequence>
+<?else ?>
+    <CustomAction Id="OpenLan" FileRef="LanternExe" ExeCommand="--enable-private-lan" Execute="deferred" Impersonate="no" Return="ignore" />
+    <CustomAction Id="CloseLan" FileRef="LanternExe" ExeCommand="--remove-private-lan" Execute="deferred" Impersonate="no" Return="ignore" />
+    <InstallExecuteSequence>
+      <Custom Action="OpenLan" After="InstallFiles" Condition="NOT REMOVE" />
+      <Custom Action="CloseLan" Before="RemoveFiles" Condition="REMOVE=&quot;ALL&quot;" />
+    </InstallExecuteSequence>
+<?endif ?>
+  </Package>
+</Wix>
