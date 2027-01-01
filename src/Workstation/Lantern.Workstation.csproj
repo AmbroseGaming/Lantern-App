@@ -10,11 +10,13 @@
     <Nullable>enable</Nullable>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <RuntimeFrameworkVersion>8.0.34</RuntimeFrameworkVersion>
     <SelfContained>true</SelfContained>
     <PublishSingleFile>true</PublishSingleFile>
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
     <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
     <DebugType>none</DebugType>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../Shared/SupportCommon.cs;../Shared/Parcel.cs;../Shared/SupportStyle.cs;../Shared/Style.cs;../Shared/LanternBox.cs;../Shared/PairLink.cs;../Shared/Renewal.cs;../Shared/QuickPair.cs;../Shared/PairStatus.cs;../Shared/PairWindow.cs;../Shared/PairFixture.cs;../Shared/Inventory.cs;../Shared/Diagnostics.cs;../Shared/DiagnosticFixture.cs;../Shared/FileSides.cs;../Shared/Unattended.cs;../Shared/Presence.cs;../Shared/OwnerLock.cs;../Shared/DesktopWire.cs;../Shared/UnattendedFixture.cs;../Shared/StreamCommon.cs;../Shared/Staging.cs;../Shared/Updating.cs;../Shared/ReleaseKey.cs;../Shared/Chat.cs;../Shared/HealthProbe.cs;../Shared/FileSearch.cs;../Shared/Wallpaper.cs;../Shared/ChatWindow.cs;../Shared/CloseRule.cs" />

@@ -106,7 +106,7 @@ sealed partial class Dashboard
         DrawToBitmap(shot,new Rectangle(Point.Empty,shot.Size));
         shot.Save("targets-compact.local.png");
         compact=false;Filter();
-        search.Text="server";
+        search.Text="media";
         if(Shown_!=2)throw new InvalidOperationException("Finds a nickname");
         search.Text="study";
         if(Shown_!=2)throw new InvalidOperationException("Finds the real name");
