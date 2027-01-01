@@ -80,6 +80,7 @@ static class Program
             AlertBook.Check();
             HealthWindow.CheckUi();
             Dashboard.CheckHealth();
+            Dashboard.CheckRemoval();
             SshSignInDialog.CheckUi();
             Terminal.Check();
             ShellWindow.CheckUi();

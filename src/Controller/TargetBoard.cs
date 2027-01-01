@@ -422,6 +422,8 @@ sealed partial class Dashboard
             actions.Items.Add(new ToolStripSeparator());
             Add("Restart Lantern…",Free(()=>RestartOn(peer,false)));
             Add("Restart PC…",Free(()=>RestartOn(peer,true)));
+            actions.Items.Add(new ToolStripSeparator());
+            Add("Remove from Lantern…",InUse(peer)?null:()=>RemovePc(peer));
         }
         else if(target.Ssh is {} linuxSystem)
         {

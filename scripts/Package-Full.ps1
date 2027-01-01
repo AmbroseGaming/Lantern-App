@@ -2,8 +2,10 @@
 # Controller carries the signed Workstation package, so it can update the other PCs.
 # Each role also gets a one-file Setup.exe and an uninstaller that works without an installation.
 # -Unsigned leaves out the update that Controller carries and never needs the key.
-param([Parameter(Mandatory)][string]$Wix,[string]$Out,[switch]$Unsigned,[string]$Key=(Join-Path $PSScriptRoot '..\..\release-key\lantern-release.key'))
+param([Parameter(Mandatory)][string]$Wix,[string]$Out,[switch]$Unsigned,[string]$Key)
 $ErrorActionPreference='Stop'
+# Not in param: Windows PowerShell leaves $PSScriptRoot empty there when started with -File.
+if(!$Key){$Key=Join-Path $PSScriptRoot '..\..\release-key\lantern-release.key'}
 $repo=Split-Path $PSScriptRoot
 if(!$Out){$Out='obj\full'}
 $Out=[IO.Path]::GetFullPath([IO.Path]::Combine($repo,$Out))

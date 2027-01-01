@@ -14,6 +14,7 @@ Every feature of Lantern, how to use it and where its limits are. **Controller**
 - [Pairings renew by themselves](#pairings-renew-by-themselves)
 - [Keyboard in remote sessions](#keyboard-in-remote-sessions)
 - [Nicknames and pictures](#nicknames-and-pictures)
+- [Remove a PC](#remove-a-pc)
 - [Restart a PC or Lantern](#restart-a-pc-or-lantern)
 - [Uninstall Lantern](#uninstall-lantern)
 - [Stage for Remote Deploy](#stage-for-remote-deploy)
@@ -34,10 +35,10 @@ Every feature of Lantern, how to use it and where its limits are. **Controller**
 
 ## Install and first connection
 
-Each role is one file for Windows 11 and for Windows 10 version 1903 or newer, on a 64-bit Intel or AMD PC. Everything it needs is inside. Nothing is downloaded.
+The setup files come from [building Lantern](../README.md#build-from-source). Each role is one file for Windows 11 and for Windows 10 version 1903 or newer, on a 64-bit Intel or AMD PC. Everything it needs is inside. Nothing is downloaded.
 
-1. **On the PC you control from,** run **Lantern-Controller-1.0.0-Setup.exe**. Lantern opens and asks for an owner password. Write down the recovery code.
-2. **On the PC you want to reach,** run **Lantern-Workstation-1.0.0-Setup.exe** and approve the Windows prompt. This is the only approval on that PC. **Remote access setup** opens by itself.
+1. **On the PC you control from,** run **Lantern-Controller-1.0.1-Setup.exe**. Lantern opens and asks for an owner password. Write down the recovery code.
+2. **On the PC you want to reach,** run **Lantern-Workstation-1.0.1-Setup.exe** and approve the Windows prompt. This is the only approval on that PC. **Remote access setup** opens by itself.
 3. On Controller, choose **Add or remove a system → Windows PC…**. On the other PC, choose **Pair with my Controller…**.
 4. Compare the PC names and the six digits, then choose **Numbers match** on both PCs, in either order. The digits stay valid for ten minutes.
 5. If that PC was paired before, for example before a clean uninstall, the button says **Match and replace** and the old entry goes.
@@ -61,6 +62,7 @@ A PC that sleeps cannot be reached. A PC without a monitor may need a dummy plug
 | Find files… | [Search by name](#find-files) on that PC |
 | Diagnostics… | Hardware, programs, processes and services: [uninstall](#uninstall-programs) or [start](#start-programs-and-control-services) a program, end a process, start, stop or restart a service |
 | Restart Lantern… and Restart PC… | [Restart either one](#restart-a-pc-or-lantern) from here |
+| Remove from Lantern… | [Take the PC off the list](#remove-a-pc), also when it is off or gone |
 | Name and picture… | [A nickname and a picture](#nicknames-and-pictures) for the card |
 
 Windows shows a notice on the PC when each session begins. Anyone using that PC can [end remote control](#stop-remote-control-from-the-other-pc) and read the history from the Lantern tray icon. **Lock Lantern** on Controller ends every session.
@@ -166,6 +168,16 @@ Right-click a PC and choose **Name and picture…**. A NAS shows its storage ins
 
 A PC with an older Lantern Workstation shows the icon until it is updated. The picture is darker while a PC does not answer.
 
+## Remove a PC
+
+Right-click the PC and choose **Remove from Lantern…**. This also works when the PC is off, reinstalled or gone for good.
+
+- **What goes:** the pairing, and the PC's nickname, picture and alerts. The activity log stays. A chat also stays on this Controller, and shows again if you pair the same installation later.
+- **What stays on that PC:** Lantern itself. Nothing is sent there, so [uninstall it there](#uninstall-lantern) if you no longer want it. To use the PC from here again, pair it again.
+- **While Lantern is busy with that PC,** for example during a session or an update, the entry is grey. End that first.
+
+A [backup](#back-up-and-restore-the-controller) from before brings the PC back. Linux systems and NAS have **Remove from Lantern** in the same place.
+
 ## Restart a PC or Lantern
 
 Right-click a card and choose one. Lantern asks you first, and nobody has to approve anything there.
@@ -231,7 +243,7 @@ Both are in **Diagnostics…**, so you do not need to open remote control.
 
 ## Update the other PCs
 
-Each Controller carries the Workstation version that belongs to it.
+Each Controller carries the Workstation version that belongs to it. A Controller that you [built yourself](../README.md#build-from-source) carries none, so run the new setup file on each PC instead.
 
 1. Start the new Controller and choose **Update PCs**. Every PC that gains something from it is ticked. A PC whose version has nothing new stays green and can wait.
 2. Choose **Update**. Lantern works on two PCs at a time, so a slow one does not hold up the rest. Nobody has to approve anything there. Pairing, settings and history stay.
@@ -542,7 +554,7 @@ Each workstation checks in every five seconds. When the main window opens, Contr
 
 **Add a Linux system.** Choose **Add or remove a system → Linux system over SSH…** and enter its name, address and SSH port. Lantern checks with a ping every five minutes whether it is on. It leaves SSH alone until you sign in, because some servers block a PC that connects without signing in. A server that ignores ping gets a grey circle and says **Does not answer ping**, and turns green when you sign in. To edit or remove the system, right-click it.
 
-Removing the pairing stops the reports.
+To take a PC off the list, see [Remove a PC](#remove-a-pc).
 
 ## Diagnostics and files
 

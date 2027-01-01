@@ -8,7 +8,7 @@
 
 Remote control, file transfer, diagnostics, game servers, updates and chat, over your own network. No cloud, no account.
 
-[Download](../../releases/latest) · [Features](#features) · [How it works](#how-it-works) · [Get started](#get-started) · [Security](#security) · [User guide](docs/guide.md)
+[Build it](#build-from-source) · [Features](#features) · [How it works](#how-it-works) · [Get started](#get-started) · [Security](#security) · [User guide](docs/guide.md)
 
 </div>
 
@@ -116,10 +116,10 @@ Lantern adds the firewall rules for these itself. They cover only the local subn
 
 ### Install and pair
 
-Download the two setup files from the [latest release](../../releases/latest). Windows may warn about them, because they have no code-signing certificate. `SHA256.txt` beside them has their checksums.
+First [build the two setup files](#build-from-source). Windows may warn about them, because they have no code-signing certificate.
 
-1. On your own PC, run `Lantern-Controller-1.0.0-Setup.exe`. Choose an owner password and write down the recovery code.
-2. On the other PC, run `Lantern-Workstation-1.0.0-Setup.exe` and approve the Windows prompt. **Remote access setup** opens by itself.
+1. On your own PC, run `Lantern-Controller-1.0.1-Setup.exe`. Choose an owner password and write down the recovery code.
+2. On the other PC, run `Lantern-Workstation-1.0.1-Setup.exe` and approve the Windows prompt. **Remote access setup** opens by itself.
 3. On Controller, choose **Add or remove a system → Windows PC…**. On the other PC, choose **Pair with my Controller…**.
 4. Compare the six digits and choose **Numbers match** on both PCs.
 5. Wait until the other PC says **Ready**. Then double-click it on Controller to take control, or right-click it for everything else.
@@ -137,7 +137,7 @@ A paired Controller has full access to its workstations: the screen, every drive
 - **Certificates.** Workstations accept only the Controller they were paired with.
 - **Owner password.** Controller's identity is encrypted with it. Lantern locks when it opens, after 30 minutes without use, and when you choose **Lock Lantern**, which also ends every session.
 - **Local network only.** Lantern's firewall rules cover the local subnet on Private networks. There is no relay and no port forwarding. Connections to Linux systems are ordinary outgoing SSH, so those can be elsewhere.
-- **Signed updates.** A workstation installs only a newer version, from its own Controller, signed with Lantern's release key. Only your own Controller can send it one.
+- **Signed updates.** A workstation installs only a newer version, from its own Controller, signed with Lantern's release key. Only your own Controller can send it one. [A copy you build yourself](#build-from-source) has no such update to send.
 - **SSH sign-ins.** Passwords and keys are encrypted for your Windows account and with the owner password. Lantern shows a server's key for you to check before it sends anything.
 
 **What people at the other PC see**
@@ -171,24 +171,20 @@ Good to know before you start:
 
 ## Build from source
 
-You need Windows, PowerShell, the .NET 8 SDK and [WiX](https://wixtoolset.org/) 5.0.2.
+There are no ready-made downloads, so you build the setup files yourself. You may do that for any noncommercial use. You need a Windows PC with the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0), version 8.0.4xx.
 
-1. Download [Sunshine 2026.914.233613](https://github.com/LizardByte/Sunshine/releases/tag/v2026.914.233613) and [Moonlight 6.2.0](https://github.com/moonlight-stream/moonlight-qt/releases/tag/v6.2.0) into a `packages` folder **beside** the source folder. The build checks both files and accepts only these versions.
-
-   ```text
-   packages/
-     sunshine/Sunshine-Windows-AMD64-installer.msi      Sunshine 2026.914.233613
-     moonlight/MoonlightPortable-x64-6.2.0.zip          Moonlight 6.2.0
-   Lantern/                                             this repository
-   ```
-
-2. Build both installers and uninstallers into a new folder.
+1. Download this repository with **Code → Download ZIP** and unpack it, or clone it.
+2. Open PowerShell in its folder and run:
 
    ```powershell
-   ./scripts/Package-Full.ps1 -Unsigned -Out obj/package -Wix <path to wix.exe>
+   powershell -ExecutionPolicy Bypass -File scripts\Build.ps1
    ```
 
-`-Unsigned` leaves out the Workstation package that Controller sends to other PCs, because signing it needs Lantern's private release key. Everything else works the same. Without that package, install new versions on each PC by hand.
+The script downloads what else it needs into the `obj` folder: [WiX](https://wixtoolset.org/) 5.0.2, which makes the setup files, and the two programs that Lantern includes, [Sunshine 2026.914.233613](https://github.com/LizardByte/Sunshine/releases/tag/v2026.914.233613) and [Moonlight 6.2.0](https://github.com/moonlight-stream/moonlight-qt/releases/tag/v6.2.0). It checks that Sunshine and Moonlight are exactly these versions. It installs nothing.
+
+The two setup files, both uninstallers and their checksums are then in `out\Lantern-1.0.1`. Go on with [Install and pair](#install-and-pair).
+
+**Updating.** A copy that you build yourself lacks the package that Controller sends to the other PCs, because signing it needs Lantern's private release key. **Update PCs** therefore has nothing to send. To move to a newer version, build it and run its setup file on each PC. Pairings and settings stay. Everything else works the same.
 
 ## Built with AI
 
