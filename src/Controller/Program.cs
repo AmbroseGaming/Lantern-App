@@ -102,6 +102,8 @@ static class Program
             window.TestLock();
             window.TestClosing();
             Dashboard.TestStart();
+            Dashboard.TestHidden();
+            OneLantern.Check();
             FleetChecks.Run();
             using var bmp = new Bitmap(window.Width, window.Height);
             window.DrawToBitmap(bmp, new Rectangle(Point.Empty, bmp.Size));
@@ -110,8 +112,20 @@ static class Program
             SupportForm.CheckFit();
             return window.IsDisposed ? 0 : 3;
         }
+        // Windows starts Lantern like this at sign-in. Before there is an owner password, that would only be in the way.
+        bool quiet = args is [OneLantern.Quiet];
+        if (quiet && Dashboard.FirstStart()) return 0;
+        using var one = new OneLantern();
+        if (!one.First)
+        {
+            if (!quiet && !one.Call()) LanternBox.Show("Lantern is already running. Open it from its icon by the clock.");
+            return 0;
+        }
         using var dashboard = new Dashboard(true);
+        if (quiet) dashboard.StartHidden();
+        dashboard.Shown += (_,_) => one.Listen(dashboard.OpenFromOutside);
         Application.Run(dashboard);
+        one.Dispose(); // The next one has to be the first again.
         if(dashboard.StartAgain)System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(Environment.ProcessPath!){UseShellExecute=true});
         return 0;
     }
@@ -264,6 +278,25 @@ sealed partial class Dashboard : Form
         tray.DoubleClick += (_,_) => RestoreWindow();
         tray.BalloonTipClicked += (_,_) => { RestoreWindow(); if (healthTip) OpenHealth(); };
         FormClosed += (_,_) => { tray.Dispose(); menu.Dispose(); };
+    }
+
+    bool quiet; // Opens beside the clock, without taking the keyboard from anything
+    protected override bool ShowWithoutActivation => quiet;
+    // The window has to be shown once, because that starts the checks on the other systems.
+    internal void StartHidden()
+    {
+        quiet = true;
+        Opacity = 0;
+        Shown += (_,_) => BeginInvoke(() => { Hide(); Opacity = 1; quiet = false; });
+    }
+    internal void OpenFromOutside() => OnWindow(RestoreWindow);
+    internal static void TestHidden()
+    {
+        using var window = new Dashboard(false);
+        window.StartHidden();
+        window.Show();
+        Application.DoEvents();
+        if (window.Visible || window.Opacity != 1 || window.quiet || window.IsDisposed) throw new InvalidOperationException("Starting beside the clock");
     }
 
     void RestoreWindow()

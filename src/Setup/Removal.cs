@@ -17,7 +17,7 @@ internal static class Removal
 {
     static string Common=>Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData);
     internal static string Local=>Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Lantern");
-    const string UpdateTask="Lantern Workstation update",Service="LanternAgent",RunKey=@"Software\Microsoft\Windows\CurrentVersion\Run",RunValue="Lantern Workstation";
+    const string UpdateTask="Lantern Workstation update",Service="LanternAgent",RunKey=@"Software\Microsoft\Windows\CurrentVersion\Run",RunValue="Lantern "+Role.Name;
 #if WORKSTATION
     static readonly string[] Rules=["Lantern Workstation streaming "];
     static readonly string[] Settings=[@"Pairing\Workstation.bin",@"Pairing\Workstation.bin.lock","Workstation"];
@@ -291,9 +291,7 @@ internal static class Removal
     // The installer normally removes these. This covers an uninstall that stopped halfway.
     static bool RemoveService()
     {
-#if WORKSTATION
         using(var run=Registry.LocalMachine.OpenSubKey(RunKey,true))run?.DeleteValue(RunValue,false);
-#endif
         if(ServicePath()==null)return true;
         return Role.Run("sc.exe","delete "+Service) is 0 or 1072;
     }

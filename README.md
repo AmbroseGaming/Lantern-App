@@ -118,8 +118,8 @@ Lantern adds the firewall rules for these itself. They cover only the local subn
 
 First [build the two setup files](#build-from-source). Windows may warn about them, because they have no code-signing certificate.
 
-1. On your own PC, run `Lantern-Controller-1.0.1-Setup.exe`. Choose an owner password and write down the recovery code.
-2. On the other PC, run `Lantern-Workstation-1.0.1-Setup.exe` and approve the Windows prompt. **Remote access setup** opens by itself.
+1. On your own PC, run `Lantern-Controller-1.1.0-Setup.exe`. Choose an owner password and write down the recovery code.
+2. On the other PC, run `Lantern-Workstation-1.1.0-Setup.exe` and approve the Windows prompt. **Remote access setup** opens by itself.
 3. On Controller, choose **Add or remove a system → Windows PC…**. On the other PC, choose **Pair with my Controller…**.
 4. Compare the six digits and choose **Numbers match** on both PCs.
 5. Wait until the other PC says **Ready**. Then double-click it on Controller to take control, or right-click it for everything else.
@@ -171,7 +171,7 @@ Good to know before you start:
 
 ## Build from source
 
-There are no ready-made downloads, so you build the setup files yourself. You may do that for any noncommercial use. You need a Windows PC with the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0), version 8.0.4xx.
+There are no ready-made downloads, so you build the setup files yourself. You may do that for any noncommercial use. You need a Windows PC with the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0), version 10.0.4xx.
 
 1. Download this repository with **Code → Download ZIP** and unpack it, or clone it.
 2. Open PowerShell in its folder and run:
@@ -182,7 +182,7 @@ There are no ready-made downloads, so you build the setup files yourself. You ma
 
 The script downloads what else it needs into the `obj` folder: [WiX](https://wixtoolset.org/) 5.0.2, which makes the setup files, and the two programs that Lantern includes, [Sunshine 2026.914.233613](https://github.com/LizardByte/Sunshine/releases/tag/v2026.914.233613) and [Moonlight 6.2.0](https://github.com/moonlight-stream/moonlight-qt/releases/tag/v6.2.0). It checks that Sunshine and Moonlight are exactly these versions. It installs nothing.
 
-The two setup files, both uninstallers and their checksums are then in `out\Lantern-1.0.1`. Go on with [Install and pair](#install-and-pair).
+The two setup files, both uninstallers and their checksums are then in `out\Lantern-1.1.0`. Go on with [Install and pair](#install-and-pair).
 
 **Updating.** A copy that you build yourself lacks the package that Controller sends to the other PCs, because signing it needs Lantern's private release key. **Update PCs** therefore has nothing to send. To move to a newer version, build it and run its setup file on each PC. Pairings and settings stay. Everything else works the same.
 

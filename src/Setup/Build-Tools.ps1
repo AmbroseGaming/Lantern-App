@@ -3,7 +3,7 @@
 param([Parameter(Mandatory)][ValidateSet('Workstation','Controller')][string]$Role,[Parameter(Mandatory)][version]$Version,
     [Parameter(Mandatory)][string]$Out,[string]$Package)
 $ErrorActionPreference='Stop'
-$sdk=(& dotnet --list-sdks | Where-Object {$_ -like '8.*'} | Select-Object -Last 1) -replace '^(\S+) \[(.*)\]$','$2\$1'
+$sdk=(& dotnet --list-sdks | Where-Object {$_ -like '10.*'} | Select-Object -Last 1) -replace '^(\S+) \[(.*)\]$','$2\$1'
 $net="$env:SystemRoot\Microsoft.NET\Framework64\v4.0.30319"
 $work=(New-Item -ItemType Directory -Path (Join-Path $PSScriptRoot ('..\..\obj\tools-'+[guid]::NewGuid().ToString('N')))).FullName
 try{

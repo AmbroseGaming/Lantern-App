@@ -56,6 +56,7 @@ sealed partial class Dashboard
         }
         // Everything is checked as soon as the main window opens.
         Shown+=async(_,_)=>{
+            bool alone=quiet; // No longer set after the first wait
             CheckLinux();sshTimer.Start();ReadAllStorage();
             // A new Controller starts with its owner password. Nothing can be paired or reached without one.
             if(FirstStart())
@@ -67,7 +68,8 @@ sealed partial class Dashboard
             // Run from a folder, there is no installer rule yet. Ask before listening, because Windows
             // would otherwise offer its own rule, which is open to every port and address.
             bool open=await Task.Run(PrivateLan.Configured);
-            if(!open&&!IsDisposed)open=await PrivateLan.Ask(this,true);
+            // Nobody asked for Lantern at sign-in, so it does not ask for anything either.
+            if(!open&&!IsDisposed&&!alone)open=await PrivateLan.Ask(this,true);
             if(IsDisposed)return;
             presence.Blocked=!open;
             presence.Start();
@@ -79,7 +81,7 @@ sealed partial class Dashboard
             SaveSeen();
         };
     }
-    static bool FirstStart()
+    internal static bool FirstStart()
     {
         if(!File.Exists(Path.Combine(Profiles,PairLink.Role+".bin")))return true;
         try{using var link=new PairLink(Profiles);return !link.Protected&&link.Peers.Length==0;}

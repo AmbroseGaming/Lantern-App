@@ -374,6 +374,7 @@ internal sealed class FilePane : UserControl
         between=two;
         send.Text=left?remote?"Copy  →":"Upload  →":two?"←  Copy":"←  Download";
     }
+    [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
     internal bool CanChoose{set{if(choose!=null)choose.Enabled=value;}}
     internal void Say(string text,Color color){foot.ForeColor=color;foot.Text=text;}
     internal void Use(IFileSide side,string start){Side=side;_=Go(start);}

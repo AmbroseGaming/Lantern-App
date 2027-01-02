@@ -9,7 +9,7 @@ if(!$Out){$Out="out\Lantern-$version"}
 $full=[IO.Path]::GetFullPath([IO.Path]::Combine($repo,$Out))
 if(Test-Path -LiteralPath $full){throw "$full already exists. Choose another folder with -Out."}
 $found=if(Get-Command dotnet -ErrorAction SilentlyContinue){@(& dotnet --list-sdks)}else{@()}
-if(!($found -match '^8\.0\.[4-9]\d\d ')){throw 'Install the .NET 8 SDK, version 8.0.4xx, from https://dotnet.microsoft.com/download/dotnet/8.0 and open a new PowerShell window.'}
+if(!($found -match '^10\.0\.[4-9]\d\d ')){throw 'Install the .NET 10 SDK, version 10.0.4xx, from https://dotnet.microsoft.com/download/dotnet/10.0 and open a new PowerShell window.'}
 $tools=Join-Path $repo 'obj\wix'
 $wix=Join-Path $tools 'wix.exe'
 if(!(Test-Path -LiteralPath $wix)){

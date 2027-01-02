@@ -38,11 +38,12 @@
       <File Id="LanternExe" Source="$(var.PublishFolder)\$(var.Exe)" KeyPath="yes" />
       <Shortcut Id="StartLantern" Directory="ProgramMenuFolder" Name="Lantern $(var.Role)" WorkingDirectory="INSTALLDIR"
                 Icon="Lantern.ico" Advertise="yes" />
+      <!-- Both open beside the clock when someone signs in to Windows. -->
+      <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Run" Name="Lantern $(var.Role)"
+                     Type="string" Value="&quot;[#LanternExe]&quot; --tray" />
 <?if $(var.Role) = "Workstation" ?>
       <Shortcut Id="SetUpLantern" Directory="ProgramMenuFolder" Name="Set up Lantern remote access" WorkingDirectory="INSTALLDIR"
                 Arguments="--set-up-remote-access" Icon="Lantern.ico" Advertise="yes" />
-      <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Run" Name="Lantern Workstation"
-                     Type="string" Value="&quot;[#LanternExe]&quot; --tray" />
       <!-- The service does nothing until an administrator pairs a Controller in the setup window. -->
       <ServiceInstall Id="Agent" Name="LanternAgent" DisplayName="Lantern remote access" Type="ownProcess" Start="auto"
                       ErrorControl="normal" Arguments="--service" Vital="yes"

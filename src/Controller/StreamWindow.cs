@@ -244,8 +244,10 @@ internal sealed class StreamWindow : Form
     int shift;
     bool asked,complained;
     bool follow=true;
+    [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
     internal bool Follow{get=>follow;set{follow=value;crossing.Reset();followButton.Text="Follow mouse: "+(value?"on":"off");}}
     internal Action<bool>? FollowChanged;
+    [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
     internal Func<bool> CanSwitch{set=>moonlight.CanSwitch=value;}
     internal Func<bool> CanStage=()=>false;
     readonly System.Windows.Forms.Timer watch=new(){Interval=30},typing=new(){Interval=100},mouse=new(){Interval=15};

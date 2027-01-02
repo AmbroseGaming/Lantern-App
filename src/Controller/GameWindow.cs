@@ -157,7 +157,7 @@ internal sealed class GameWindow : Form
         copies.Visible=last!=null;copies.Text=Picked is {} kept&&HasWorld(kept)?"Backups…":"All backups…";
         openPort.Visible=last!=null&&Picked is {} shut&&wall.Missing(GameWall.Needs(shut)).Length>0;
     }
-    void Menu(Point at)
+    new void Menu(Point at)
     {
         if(Picked is not {} r)return;
         while(menu.Items.Count>0)menu.Items[0].Dispose();

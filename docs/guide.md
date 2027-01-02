@@ -37,8 +37,8 @@ Every feature of Lantern, how to use it and where its limits are. **Controller**
 
 The setup files come from [building Lantern](../README.md#build-from-source). Each role is one file for Windows 11 and for Windows 10 version 1903 or newer, on a 64-bit Intel or AMD PC. Everything it needs is inside. Nothing is downloaded.
 
-1. **On the PC you control from,** run **Lantern-Controller-1.0.1-Setup.exe**. Lantern opens and asks for an owner password. Write down the recovery code.
-2. **On the PC you want to reach,** run **Lantern-Workstation-1.0.1-Setup.exe** and approve the Windows prompt. This is the only approval on that PC. **Remote access setup** opens by itself.
+1. **On the PC you control from,** run **Lantern-Controller-1.1.0-Setup.exe**. Lantern opens and asks for an owner password. Write down the recovery code.
+2. **On the PC you want to reach,** run **Lantern-Workstation-1.1.0-Setup.exe** and approve the Windows prompt. This is the only approval on that PC. **Remote access setup** opens by itself.
 3. On Controller, choose **Add or remove a system → Windows PC…**. On the other PC, choose **Pair with my Controller…**.
 4. Compare the PC names and the six digits, then choose **Numbers match** on both PCs, in either order. The digits stay valid for ten minutes.
 5. If that PC was paired before, for example before a clean uninstall, the button says **Match and replace** and the old entry goes.
@@ -88,6 +88,8 @@ The circle at the top right of a picture shows how a PC is doing:
 **Settings → Small pictures** fits more systems on the screen.
 
 **Minimize and close.** Minimize keeps Lantern on the Windows taskbar. The **X** hides it to its icon by the clock, where it goes on checking your systems and receiving messages. Double-click that icon to open it again. To end Lantern, right-click the icon and choose **Exit**.
+
+**When you sign in to Windows,** Lantern opens by itself as that icon, locked, and starts checking your systems. Opening Lantern from the Start menu then shows the window that is already running. To stop this, turn Lantern off in Windows under **Settings → Apps → Startup**. Until you have chosen an owner password, it does not open by itself.
 
 ## Health and alerts
 
